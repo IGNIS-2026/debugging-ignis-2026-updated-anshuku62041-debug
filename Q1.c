@@ -4,27 +4,27 @@
 int* processArray(int *arr, int n, int k, int *maxSum) {
     int *reversed = malloc(n); 
 
-    for(int i = 0; i <= n; i++) { 
+    for(int i = 1; i <= n; i++) { 
         reversed[i] = arr[n - i]; 
     }
 
     *maxSum = 0;
     int currentSum = 0;
 
-    for(int i = 0; i < k; i++)
-        currentSum += reversed[i] 
-
+    for(int i = 0; i < k; i++){
+        currentSum += reversed[i];
+    }
     *maxSum = currentSum;
 
     for(int i = k; i < n; i++) {
         currentSum += reversed[i] - reversed[i - k];
         
-        if(currentSum < *maxSum) { 
+        if(currentSum > *maxSum) { 
             *maxSum = currentSum;
         }
     }
 
-    return reversed;
+    return maxSum;
 }
 
 int main() {
@@ -36,7 +36,7 @@ int main() {
 
     int *res = processArray(arr, n, k, max_sum);
 
-    printf("Max sum of subarray of size %d is: %d\n", k, *max_sum);
+    printf("Max sum of subarray of size %d is: %d\n", k, *res);
     
     free(res);
     return 0;
