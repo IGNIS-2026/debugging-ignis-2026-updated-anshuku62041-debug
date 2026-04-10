@@ -35,11 +35,6 @@ class LRUCache : public Cache {
         node->next = head;
         node->prev = head->prev;
         head->prev = node;
-        
-        // node->next = head->next;
-        // node->prev = head;
-        // head->next = node; 
-        // head->next->prev = node; 
     }
 
 public:
